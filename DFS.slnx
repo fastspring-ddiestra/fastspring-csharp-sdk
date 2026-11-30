@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/DFS.Test/DFS.Test.csproj" />
+  <Project Path="src/DFS/DFS.csproj" />
+</Solution>

@@ -1,0 +1,16 @@
+{
+  "cliVersion": "5.229.0",
+  "generatorName": "fernapi/fern-csharp-sdk",
+  "generatorVersion": "2.95.2",
+  "generatorConfig": {
+    "namespace": "DFS",
+    "package-id": "Dfs.Sdk",
+    "client-class-name": "DFSClient",
+    "base-exception-class-name": "DFSException",
+    "base-api-exception-class-name": "DFSApiException"
+  },
+  "originGitCommit": "23791a41afe603d97e4744526dbdb5e511c196aa",
+  "originGitCommitIsDirty": true,
+  "invokedBy": "manual",
+  "requestedVersion": "1.0.0"
+}
