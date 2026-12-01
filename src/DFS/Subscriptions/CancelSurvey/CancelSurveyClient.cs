@@ -2,7 +2,6 @@ using DFS;
 using DFS.Core;
 using DFS.Subscriptions.CancelSurvey;
 using global::System.Text.Json;
-using OneOf;
 
 namespace DFS.Subscriptions;
 
@@ -18,9 +17,7 @@ public partial class CancelSurveyClient : ICancelSurveyClient
 
     public IResponseClient Response { get; }
 
-    private async Task<
-        WithRawResponse<OneOf<CancelSurveyReasonsResponse, CancelSurveyRecordedResponse>>
-    > RetrieveAsyncCore(
+    private async Task<WithRawResponse<CancelSurveyResponse>> RetrieveAsyncCore(
         RetrieveCancelSurveyRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
@@ -59,12 +56,8 @@ public partial class CancelSurveyClient : ICancelSurveyClient
                 .ConfigureAwait(false);
             try
             {
-                var responseData = JsonUtils.Deserialize<
-                    OneOf<CancelSurveyReasonsResponse, CancelSurveyRecordedResponse>
-                >(responseBody)!;
-                return new WithRawResponse<
-                    OneOf<CancelSurveyReasonsResponse, CancelSurveyRecordedResponse>
-                >()
+                var responseData = JsonUtils.Deserialize<CancelSurveyResponse>(responseBody)!;
+                return new WithRawResponse<CancelSurveyResponse>()
                 {
                     Data = responseData,
                     RawResponse = new DFS.RawResponse()
@@ -166,16 +159,14 @@ public partial class CancelSurveyClient : ICancelSurveyClient
     ///     new RetrieveCancelSurveyRequest { SubscriptionId = "1abc2DE_FGhIjKLm3NoPQR" }
     /// );
     /// </code></example>
-    public WithRawResponseTask<
-        OneOf<CancelSurveyReasonsResponse, CancelSurveyRecordedResponse>
-    > RetrieveAsync(
+    public WithRawResponseTask<CancelSurveyResponse> RetrieveAsync(
         RetrieveCancelSurveyRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     )
     {
-        return new WithRawResponseTask<
-            OneOf<CancelSurveyReasonsResponse, CancelSurveyRecordedResponse>
-        >(RetrieveAsyncCore(request, options, cancellationToken));
+        return new WithRawResponseTask<CancelSurveyResponse>(
+            RetrieveAsyncCore(request, options, cancellationToken)
+        );
     }
 }

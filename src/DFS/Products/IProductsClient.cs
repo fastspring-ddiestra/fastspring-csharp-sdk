@@ -1,5 +1,4 @@
 using DFS.Products;
-using OneOf;
 
 namespace DFS;
 
@@ -21,7 +20,7 @@ public partial interface IProductsClient
     ///
     /// If you are creating products in bulk, you can add up to 300 at a time.
     /// </summary>
-    WithRawResponseTask<OneOf<CreateProductsResponse, UpdateProductsResponse>> CreateOrUpdateAsync(
+    WithRawResponseTask<CreateOrUpdateProductsResponse> CreateOrUpdateAsync(
         CreateoneormorenewproductsRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
@@ -54,8 +53,6 @@ public partial interface IProductsClient
     /// Send requests as one or more country/currency groups:
     /// - U.S. groups: include `zip` at the **group level** to compute sales tax. If omitted, the response may return `taxRate: 0` and `taxPrice: 0`. ZIP is only supported at the group level.
     /// - Pricing:
-    ///
-    ///
     ///   - Virtual/non-catalog items: `pricing.price` is required.
     ///   - Catalog items: if `pricing.price` (or `price`) is provided, it overrides the catalog price for the preview.
     /// </summary>

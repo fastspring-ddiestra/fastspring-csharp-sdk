@@ -12,6 +12,8 @@ public readonly record struct DeleteCouponSuccessResponseResult : IStringEnum
 {
     public static readonly DeleteCouponSuccessResponseResult Success = new(Values.Success);
 
+    public static readonly DeleteCouponSuccessResponseResult Error = new(Values.Error);
+
     public DeleteCouponSuccessResponseResult(string value)
     {
         Value = value;
@@ -110,5 +112,7 @@ public readonly record struct DeleteCouponSuccessResponseResult : IStringEnum
     public static class Values
     {
         public const string Success = "success";
+
+        public const string Error = "error";
     }
 }

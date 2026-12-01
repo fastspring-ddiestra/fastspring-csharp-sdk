@@ -1,6 +1,5 @@
 using DFS;
 using DFS.Subscriptions.CancelSurvey;
-using OneOf;
 
 namespace DFS.Subscriptions;
 
@@ -14,9 +13,7 @@ public partial interface ICancelSurveyClient
     ///
     /// - If the subscription is **already canceled**, returns the selected reason, feedback, and language used during cancellation.
     /// </summary>
-    WithRawResponseTask<
-        OneOf<CancelSurveyReasonsResponse, CancelSurveyRecordedResponse>
-    > RetrieveAsync(
+    WithRawResponseTask<CancelSurveyResponse> RetrieveAsync(
         RetrieveCancelSurveyRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default

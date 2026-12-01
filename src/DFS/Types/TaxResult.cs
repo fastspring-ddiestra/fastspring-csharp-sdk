@@ -1,7 +1,6 @@
 using DFS.Core;
 using global::System.Text.Json;
 using global::System.Text.Json.Serialization;
-using OneOf;
 
 namespace DFS;
 
@@ -43,7 +42,7 @@ public record TaxResult : IJsonOnDeserialized
     /// One entry per requested item (aligned to the input order within the group).
     /// </summary>
     [JsonPropertyName("items")]
-    public IEnumerable<OneOf<TaxResultItemSuccess, TaxResultItemError>>? Items { get; set; }
+    public IEnumerable<TaxResultItem>? Items { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

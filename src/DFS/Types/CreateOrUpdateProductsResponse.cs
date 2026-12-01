@@ -4,24 +4,19 @@ using global::System.Text.Json.Serialization;
 
 namespace DFS;
 
+/// <summary>
+/// One entry per product in the request. Each product is created or updated independently, so a
+/// single response can mix created and updated products: check `action` on each entry.
+/// </summary>
 [Serializable]
-public record CancelSurveyReasonsResponseSubscriptionProduct : IJsonOnDeserialized
+public record CreateOrUpdateProductsResponse : IJsonOnDeserialized
 {
     [JsonExtensionData]
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
-    /// <summary>
-    /// Unique identifier to reference a specific product, also known as the product path ID.
-    /// </summary>
-    [JsonPropertyName("path")]
-    public string? Path { get; set; }
-
-    /// <summary>
-    /// Display name of the product.
-    /// </summary>
-    [JsonPropertyName("displayName")]
-    public string? DisplayName { get; set; }
+    [JsonPropertyName("products")]
+    public IEnumerable<CreateOrUpdateProductsResponseProductsItem>? Products { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

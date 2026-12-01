@@ -8,7 +8,7 @@ namespace DFS;
 /// Subscription and product metadata.
 /// </summary>
 [Serializable]
-public record CancelSurveyReasonsResponseSubscription : IJsonOnDeserialized
+public record CancelSurveyResponseSubscription : IJsonOnDeserialized
 {
     [JsonExtensionData]
     private readonly IDictionary<string, JsonElement> _extensionData =
@@ -21,7 +21,7 @@ public record CancelSurveyReasonsResponseSubscription : IJsonOnDeserialized
     public string? SubscriptionId { get; set; }
 
     [JsonPropertyName("product")]
-    public CancelSurveyReasonsResponseSubscriptionProduct? Product { get; set; }
+    public CancelSurveyResponseSubscriptionProduct? Product { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

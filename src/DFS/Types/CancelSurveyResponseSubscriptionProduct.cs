@@ -5,35 +5,23 @@ using global::System.Text.Json.Serialization;
 namespace DFS;
 
 [Serializable]
-public record CreateProductsResponseProductsItem : IJsonOnDeserialized
+public record CancelSurveyResponseSubscriptionProduct : IJsonOnDeserialized
 {
     [JsonExtensionData]
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
     /// <summary>
-    /// The product identifier.
+    /// Unique identifier to reference a specific product, also known as the product path ID.
     /// </summary>
-    [JsonPropertyName("product")]
-    public string? Product { get; set; }
+    [JsonPropertyName("path")]
+    public string? Path { get; set; }
 
     /// <summary>
-    /// The action performed on the product.
+    /// Display name of the product.
     /// </summary>
-    [JsonPropertyName("action")]
-    public string? Action { get; set; }
-
-    /// <summary>
-    /// The unique identifier for the created product.
-    /// </summary>
-    [JsonPropertyName("created.id")]
-    public string? CreatedId { get; set; }
-
-    /// <summary>
-    /// The result of the action (e.g., success or error).
-    /// </summary>
-    [JsonPropertyName("result")]
-    public string? Result { get; set; }
+    [JsonPropertyName("displayName")]
+    public string? DisplayName { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

@@ -288,8 +288,6 @@ public partial class ReturnsClient : IReturnsClient
     ///
     /// Use the **Examples** dropdown in the **Try It!** panel to select a request body:
     ///
-    ///
-    ///
     ///   | Example           | Description                                                                                         |
     ///   |-------------------|-----------------------------------------------------------------------------------------------------|
     ///   | **Full return**   | Submits a full refund for the specified order, returning 100% of its value without item‑level details. |

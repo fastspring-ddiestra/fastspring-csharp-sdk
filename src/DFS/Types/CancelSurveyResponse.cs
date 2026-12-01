@@ -5,17 +5,19 @@ using global::System.Text.Json.Serialization;
 namespace DFS;
 
 /// <summary>
-/// Response containing available cancel reasons for an active subscription.
+/// Cancel survey state of a subscription. For an active subscription the response has `reasons`
+/// (the cancel reasons to display); for a subscription that was already canceled it has
+/// `cancelSurvey` (the reason and feedback recorded at cancellation) instead.
 /// </summary>
 [Serializable]
-public record CancelSurveyReasonsResponse : IJsonOnDeserialized
+public record CancelSurveyResponse : IJsonOnDeserialized
 {
     [JsonExtensionData]
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
     /// <summary>
-    /// Language code used for localized reason fields.
+    /// Language code used for localized reason fields, or used when the cancel survey was submitted.
     /// </summary>
     [JsonPropertyName("language")]
     public string? Language { get; set; }
@@ -30,13 +32,16 @@ public record CancelSurveyReasonsResponse : IJsonOnDeserialized
     /// Subscription and product metadata.
     /// </summary>
     [JsonPropertyName("subscription")]
-    public CancelSurveyReasonsResponseSubscription? Subscription { get; set; }
+    public CancelSurveyResponseSubscription? Subscription { get; set; }
 
     /// <summary>
-    /// List of cancel reasons configured for this subscription.
+    /// List of cancel reasons configured for this subscription. Present only when the subscription is active.
     /// </summary>
     [JsonPropertyName("reasons")]
-    public IEnumerable<CancelReason> Reasons { get; set; } = new List<CancelReason>();
+    public IEnumerable<CancelReason>? Reasons { get; set; }
+
+    [JsonPropertyName("cancelSurvey")]
+    public CancelSurveyRecord? CancelSurvey { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
