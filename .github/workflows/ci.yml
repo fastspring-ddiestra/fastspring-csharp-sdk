@@ -1,0 +1,24 @@
+# Builds and tests the SDK and runs its acceptance tests against QA on every pull request, including
+# the ones Fern opens. The steps live in fastspring-ddiestra/sdk-workflows.
+name: CI
+
+on:
+  pull_request:
+    branches: [main, beta]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: fastspring-ddiestra/sdk-workflows/.github/workflows/sdk-ci.yml@main
+    with:
+      language: csharp
+    secrets:
+      FASTSPRING_USERNAME: ${{ secrets.FASTSPRING_USERNAME }}
+      FASTSPRING_PASSWORD: ${{ secrets.FASTSPRING_PASSWORD }}
+      ACCEPTANCE_TESTS_DEPLOY_KEY: ${{ secrets.ACCEPTANCE_TESTS_DEPLOY_KEY }}

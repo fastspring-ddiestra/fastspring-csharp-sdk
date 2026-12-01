@@ -1,0 +1,20 @@
+# Merge to main or beta: semantic-release creates the tag and a draft GitHub release (stable on main,
+# pre-release on beta). The steps live in fastspring-ddiestra/sdk-workflows.
+name: Release
+
+on:
+  push:
+    branches: [main, beta]
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    uses: fastspring-ddiestra/sdk-workflows/.github/workflows/sdk-release.yml@main
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write

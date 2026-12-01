@@ -1,0 +1,5 @@
+# Files Fern must not modify or delete when it regenerates the SDK.
+.fernignore
+.releaserc.json
+.github/workflows/ci.yml
+.github/workflows/release.yml
