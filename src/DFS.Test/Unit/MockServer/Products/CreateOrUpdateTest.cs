@@ -95,6 +95,7 @@ public class CreateOrUpdateTest : BaseMockServerTest
                   "product": "new-laptop",
                   "action": "product.create",
                   "created.id": "kyCJS3ovQ4qhfjA-PPzv_g",
+                  "updated.id": "kyCJS3ovQ4qhfjA-PPzv_g",
                   "result": "success"
                 }
               ]
@@ -258,6 +259,7 @@ public class CreateOrUpdateTest : BaseMockServerTest
                   "product": "new-laptop",
                   "action": "product.create",
                   "created.id": "kyCJS3ovQ4qhfjA-PPzv_g",
+                  "updated.id": "kyCJS3ovQ4qhfjA-PPzv_g",
                   "result": "success"
                 }
               ]
@@ -351,6 +353,7 @@ public class CreateOrUpdateTest : BaseMockServerTest
                   "product": "new-laptop",
                   "action": "product.create",
                   "created.id": "kyCJS3ovQ4qhfjA-PPzv_g",
+                  "updated.id": "kyCJS3ovQ4qhfjA-PPzv_g",
                   "result": "success"
                 }
               ]
@@ -469,6 +472,7 @@ public class CreateOrUpdateTest : BaseMockServerTest
                   "product": "new-laptop",
                   "action": "product.create",
                   "created.id": "kyCJS3ovQ4qhfjA-PPzv_g",
+                  "updated.id": "kyCJS3ovQ4qhfjA-PPzv_g",
                   "result": "success"
                 }
               ]
@@ -627,6 +631,7 @@ public class CreateOrUpdateTest : BaseMockServerTest
                   "product": "new-laptop",
                   "action": "product.create",
                   "created.id": "kyCJS3ovQ4qhfjA-PPzv_g",
+                  "updated.id": "kyCJS3ovQ4qhfjA-PPzv_g",
                   "result": "success"
                 }
               ]
@@ -845,6 +850,7 @@ public class CreateOrUpdateTest : BaseMockServerTest
                 {
                   "product": "existing-laptop",
                   "action": "product.update",
+                  "created.id": "kyCJS3ovQ4qhfjA-PPzv_g",
                   "updated.id": "kyCJS3ovQ4qhfjA-PPzv_g",
                   "result": "success"
                 }

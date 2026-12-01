@@ -3,3 +3,4 @@
 .releaserc.json
 .github/workflows/ci.yml
 .github/workflows/release.yml
+changelog.md

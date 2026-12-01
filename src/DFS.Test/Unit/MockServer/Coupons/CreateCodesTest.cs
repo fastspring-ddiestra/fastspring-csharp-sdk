@@ -30,7 +30,8 @@ public class CreateCodesTest : BaseMockServerTest
                 "SUMMER20",
                 "SUMMER30"
               ],
-              "result": "success"
+              "result": "success",
+              "error": "Coupon does not exist."
             }
             """;
 

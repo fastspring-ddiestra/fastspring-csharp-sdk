@@ -64,6 +64,9 @@ public class PreviewTaxTest : BaseMockServerTest
                       "productTotal": {
                         "total": 299,
                         "totalDisplay": "$299.00"
+                      },
+                      "error": {
+                        "message": "The virtual product price is invalid for path: virtual-coaching"
                       }
                     }
                   ]
@@ -183,6 +186,9 @@ public class PreviewTaxTest : BaseMockServerTest
                       "productTotal": {
                         "total": 299,
                         "totalDisplay": "$299.00"
+                      },
+                      "error": {
+                        "message": "The virtual product price is invalid for path: virtual-coaching"
                       }
                     }
                   ]
@@ -209,6 +215,9 @@ public class PreviewTaxTest : BaseMockServerTest
                       "productTotal": {
                         "total": 299,
                         "totalDisplay": "€ 299,00"
+                      },
+                      "error": {
+                        "message": "The virtual product price is invalid for path: virtual-coaching"
                       }
                     },
                     {
@@ -227,6 +236,9 @@ public class PreviewTaxTest : BaseMockServerTest
                       "productTotal": {
                         "total": 1314,
                         "totalDisplay": "€ 1 314,00"
+                      },
+                      "error": {
+                        "message": "The virtual product price is invalid for path: virtual-coaching"
                       }
                     }
                   ]
@@ -327,6 +339,22 @@ public class PreviewTaxTest : BaseMockServerTest
                   "totalGroupItems": 1,
                   "items": [
                     {
+                      "productPath": "virtual-coaching",
+                      "listPrice": 276.85,
+                      "listPriceDisplay": "$276.85",
+                      "tax": {
+                        "jurisdiction": "US",
+                        "taxCode": "DC020500",
+                        "taxType": "US_SALES_TAX",
+                        "taxRate": 0.08,
+                        "taxPercent": 8,
+                        "taxPrice": 22.15,
+                        "taxPriceDisplay": "$22.15"
+                      },
+                      "productTotal": {
+                        "total": 299,
+                        "totalDisplay": "$299.00"
+                      },
                       "error": {
                         "message": "The virtual product price is invalid for path: virtual-coaching"
                       }

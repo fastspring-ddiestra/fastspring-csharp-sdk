@@ -36,10 +36,17 @@ public record AddCodesSuccessResponse : IJsonOnDeserialized
     public IEnumerable<string>? Codes { get; set; }
 
     /// <summary>
-    /// Indicates the operation succeeded.
+    /// `success`, or `error` when the operation failed. These errors return `200 OK` with the
+    /// reason in `error`: always check `result`.
     /// </summary>
     [JsonPropertyName("result")]
     public AddCodesSuccessResponseResult? Result { get; set; }
+
+    /// <summary>
+    /// Why the operation failed. Present only when `result` is `error`.
+    /// </summary>
+    [JsonPropertyName("error")]
+    public string? Error { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

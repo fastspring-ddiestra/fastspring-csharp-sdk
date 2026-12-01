@@ -5,10 +5,11 @@ using global::System.Text.Json.Serialization;
 namespace DFS;
 
 /// <summary>
-/// Successful per-item preview result.
+/// Per-item preview result. An item that was evaluated has `productPath`, the prices and `tax`;
+/// an item that could not be evaluated has only `error`.
 /// </summary>
 [Serializable]
-public record TaxResultItemSuccess : IJsonOnDeserialized
+public record TaxResultItem : IJsonOnDeserialized
 {
     [JsonExtensionData]
     private readonly IDictionary<string, JsonElement> _extensionData =
@@ -37,6 +38,12 @@ public record TaxResultItemSuccess : IJsonOnDeserialized
 
     [JsonPropertyName("productTotal")]
     public ProductTotal? ProductTotal { get; set; }
+
+    /// <summary>
+    /// Error payload when previewing the item failed. Present only on items that could not be evaluated.
+    /// </summary>
+    [JsonPropertyName("error")]
+    public TaxResultItemError? Error { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

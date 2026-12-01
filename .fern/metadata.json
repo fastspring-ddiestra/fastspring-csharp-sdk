@@ -9,8 +9,10 @@
     "base-exception-class-name": "DFSException",
     "base-api-exception-class-name": "DFSApiException"
   },
-  "originGitCommit": "23791a41afe603d97e4744526dbdb5e511c196aa",
+  "originGitCommit": "8103adf72236998802851051b646dcc3421583c2",
   "originGitCommitIsDirty": true,
-  "invokedBy": "manual",
-  "requestedVersion": "1.0.0"
+  "invokedBy": "ci",
+  "requestedVersion": "AUTO",
+  "ciProvider": "github",
+  "sdkVersion": "2.0.0"
 }

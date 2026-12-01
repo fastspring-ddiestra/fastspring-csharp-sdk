@@ -16,7 +16,8 @@ public class DeleteTest : BaseMockServerTest
             {
               "coupon": "summer-sale-2026",
               "action": "delete coupon",
-              "result": "success"
+              "result": "success",
+              "error": "Coupon does not exist."
             }
             """;
 

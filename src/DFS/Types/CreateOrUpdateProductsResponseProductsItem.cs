@@ -5,7 +5,7 @@ using global::System.Text.Json.Serialization;
 namespace DFS;
 
 [Serializable]
-public record UpdateProductsResponseProductsItem : IJsonOnDeserialized
+public record CreateOrUpdateProductsResponseProductsItem : IJsonOnDeserialized
 {
     [JsonExtensionData]
     private readonly IDictionary<string, JsonElement> _extensionData =
@@ -18,13 +18,19 @@ public record UpdateProductsResponseProductsItem : IJsonOnDeserialized
     public string? Product { get; set; }
 
     /// <summary>
-    /// The action performed on the product.
+    /// The action performed on the product, `product.create` or `product.update`.
     /// </summary>
     [JsonPropertyName("action")]
     public string? Action { get; set; }
 
     /// <summary>
-    /// The unique identifier for the updated product.
+    /// The unique identifier of the product. Present when `action` is `product.create`.
+    /// </summary>
+    [JsonPropertyName("created.id")]
+    public string? CreatedId { get; set; }
+
+    /// <summary>
+    /// The unique identifier of the product. Present when `action` is `product.update`.
     /// </summary>
     [JsonPropertyName("updated.id")]
     public string? UpdatedId { get; set; }

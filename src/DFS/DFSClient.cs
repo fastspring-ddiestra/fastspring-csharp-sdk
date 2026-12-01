@@ -28,7 +28,7 @@ public partial class DFSClient : IDFSClient
                 { "X-Fern-Language", "C#" },
                 { "X-Fern-SDK-Name", "Dfs.Sdk" },
                 { "X-Fern-SDK-Version", global::DFS.Version.Current },
-                { "User-Agent", "Dfs.Sdk/1.0.0" },
+                { "User-Agent", "Dfs.Sdk/2.0.0" },
             }
         );
         foreach (var header in platformHeaders)

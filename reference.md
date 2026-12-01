@@ -1217,7 +1217,7 @@ await client.Products.ListAsync();
 </dl>
 </details>
 
-<details><summary><code>client.Products.<a href="/src/DFS/Products/ProductsClient.cs">CreateOrUpdateAsync</a>(CreateoneormorenewproductsRequest { ... }) -> WithRawResponseTask&lt;OneOf&lt;CreateProductsResponse, UpdateProductsResponse&gt;&gt;</code></summary>
+<details><summary><code>client.Products.<a href="/src/DFS/Products/ProductsClient.cs">CreateOrUpdateAsync</a>(CreateoneormorenewproductsRequest { ... }) -> WithRawResponseTask&lt;CreateOrUpdateProductsResponse&gt;</code></summary>
 <dl>
 <dd>
 
@@ -1505,8 +1505,6 @@ Returns per-item details:
 Send requests as one or more country/currency groups:
 - U.S. groups: include `zip` at the **group level** to compute sales tax. If omitted, the response may return `taxRate: 0` and `taxPrice: 0`. ZIP is only supported at the group level.
 - Pricing:
-
-
   - Virtual/non-catalog items: `pricing.price` is required.
   - Catalog items: if `pricing.price` (or `price`) is provided, it overrides the catalog price for the preview.
 </dd>
@@ -1909,8 +1907,6 @@ Creates an order return request for full, partial, or combined refunds and retur
 
 Use the **Examples** dropdown in the **Try It!** panel to select a request body:
 
-
-
   | Example           | Description                                                                                         |
   |-------------------|-----------------------------------------------------------------------------------------------------|
   | **Full return**   | Submits a full refund for the specified order, returning 100% of its value without item‑level details. |
@@ -2261,15 +2257,11 @@ await client.Subscriptions.EstimateAsync(
 
 Transfers up to 20 subscriptions from a source account to a target account within the same `siteId`.
 
-
-
   - `sourceAccountId` and `targetAccountId` (if provided) must reference the same `siteId`.
   - A maximum of 20 subscriptions can be transferred per request.
 
 
 In the “Try It!” panel, open the **EXAMPLES** dropdown to select a request example:
-
-
 
   | **Request example**             | **When to use it**                                                                                          |
   | ---------------------------- | ---------------------------------------------------------------------------------------------------------- |
@@ -4106,7 +4098,7 @@ await client.Subscriptions.ProformaInvoice.RetrieveAsync(
 </details>
 
 ## Subscriptions CancelSurvey
-<details><summary><code>client.Subscriptions.CancelSurvey.<a href="/src/DFS/Subscriptions/CancelSurvey/CancelSurveyClient.cs">RetrieveAsync</a>(RetrieveCancelSurveyRequest { ... }) -> WithRawResponseTask&lt;OneOf&lt;CancelSurveyReasonsResponse, CancelSurveyRecordedResponse&gt;&gt;</code></summary>
+<details><summary><code>client.Subscriptions.CancelSurvey.<a href="/src/DFS/Subscriptions/CancelSurvey/CancelSurveyClient.cs">RetrieveAsync</a>(RetrieveCancelSurveyRequest { ... }) -> WithRawResponseTask&lt;CancelSurveyResponse&gt;</code></summary>
 <dl>
 <dd>
 

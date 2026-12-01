@@ -1,7 +1,6 @@
 using DFS.Core;
 using DFS.Products;
 using global::System.Text.Json;
-using OneOf;
 
 namespace DFS;
 
@@ -146,9 +145,7 @@ public partial class ProductsClient : IProductsClient
         }
     }
 
-    private async Task<
-        WithRawResponse<OneOf<CreateProductsResponse, UpdateProductsResponse>>
-    > CreateOrUpdateAsyncCore(
+    private async Task<WithRawResponse<CreateOrUpdateProductsResponse>> CreateOrUpdateAsyncCore(
         CreateoneormorenewproductsRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
@@ -185,10 +182,10 @@ public partial class ProductsClient : IProductsClient
                 .ConfigureAwait(false);
             try
             {
-                var responseData = JsonUtils.Deserialize<
-                    OneOf<CreateProductsResponse, UpdateProductsResponse>
-                >(responseBody)!;
-                return new WithRawResponse<OneOf<CreateProductsResponse, UpdateProductsResponse>>()
+                var responseData = JsonUtils.Deserialize<CreateOrUpdateProductsResponse>(
+                    responseBody
+                )!;
+                return new WithRawResponse<CreateOrUpdateProductsResponse>()
                 {
                     Data = responseData,
                     RawResponse = new DFS.RawResponse()
@@ -820,15 +817,13 @@ public partial class ProductsClient : IProductsClient
     ///     }
     /// );
     /// </code></example>
-    public WithRawResponseTask<
-        OneOf<CreateProductsResponse, UpdateProductsResponse>
-    > CreateOrUpdateAsync(
+    public WithRawResponseTask<CreateOrUpdateProductsResponse> CreateOrUpdateAsync(
         CreateoneormorenewproductsRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     )
     {
-        return new WithRawResponseTask<OneOf<CreateProductsResponse, UpdateProductsResponse>>(
+        return new WithRawResponseTask<CreateOrUpdateProductsResponse>(
             CreateOrUpdateAsyncCore(request, options, cancellationToken)
         );
     }
@@ -876,8 +871,6 @@ public partial class ProductsClient : IProductsClient
     /// Send requests as one or more country/currency groups:
     /// - U.S. groups: include `zip` at the **group level** to compute sales tax. If omitted, the response may return `taxRate: 0` and `taxPrice: 0`. ZIP is only supported at the group level.
     /// - Pricing:
-    ///
-    ///
     ///   - Virtual/non-catalog items: `pricing.price` is required.
     ///   - Catalog items: if `pricing.price` (or `price`) is provided, it overrides the catalog price for the preview.
     /// </summary>

@@ -10,6 +10,8 @@ public readonly record struct AddCodesSuccessResponseResult : IStringEnum
 {
     public static readonly AddCodesSuccessResponseResult Success = new(Values.Success);
 
+    public static readonly AddCodesSuccessResponseResult Error = new(Values.Error);
+
     public AddCodesSuccessResponseResult(string value)
     {
         Value = value;
@@ -108,5 +110,7 @@ public readonly record struct AddCodesSuccessResponseResult : IStringEnum
     public static class Values
     {
         public const string Success = "success";
+
+        public const string Error = "error";
     }
 }
