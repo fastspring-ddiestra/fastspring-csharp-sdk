@@ -1,5 +1,5 @@
 # Merge to main or beta: semantic-release creates the tag and a draft GitHub release (stable on main,
-# pre-release on beta). The steps live in fastspring-ddiestra/sdk-workflows.
+# pre-release on beta). The steps live in the private fastspring-ddiestra/sdk-workflows repo.
 name: Release
 
 on:
@@ -13,8 +13,25 @@ concurrency:
 
 jobs:
   release:
-    uses: fastspring-ddiestra/sdk-workflows/.github/workflows/sdk-release.yml@main
+    runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: write # tag and draft release
       issues: write
       pull-requests: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Checkout sdk-workflows
+        uses: actions/checkout@v5
+        with:
+          repository: fastspring-ddiestra/sdk-workflows
+          ssh-key: ${{ secrets.SDK_WORKFLOWS_DEPLOY_KEY }}
+          path: .sdk-workflows
+
+      - name: Create the version and the draft release
+        uses: ./.sdk-workflows/actions/release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

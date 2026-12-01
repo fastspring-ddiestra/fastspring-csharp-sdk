@@ -1,5 +1,6 @@
 # Builds and tests the SDK and runs its acceptance tests against QA on every pull request, including
-# the ones Fern opens. The steps live in fastspring-ddiestra/sdk-workflows.
+# the ones Fern opens. The steps live in the private fastspring-ddiestra/sdk-workflows repo, checked
+# out with a read-only deploy key (secret SDK_WORKFLOWS_DEPLOY_KEY).
 name: CI
 
 on:
@@ -14,11 +15,55 @@ permissions:
   contents: read
 
 jobs:
-  ci:
-    uses: fastspring-ddiestra/sdk-workflows/.github/workflows/sdk-ci.yml@main
-    with:
-      language: csharp
-    secrets:
+  sdk:
+    name: Build and test the SDK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout SDK
+        uses: actions/checkout@v5
+        with:
+          path: fastspring-csharp-sdk
+
+      - name: Checkout sdk-workflows
+        uses: actions/checkout@v5
+        with:
+          repository: fastspring-ddiestra/sdk-workflows
+          ssh-key: ${{ secrets.SDK_WORKFLOWS_DEPLOY_KEY }}
+          path: .sdk-workflows
+
+      - name: Build and test
+        uses: ./.sdk-workflows/actions/sdk-build
+        with:
+          language: csharp
+          sdk-dir: fastspring-csharp-sdk
+
+  acceptance:
+    name: Acceptance tests against QA
+    needs: sdk
+    runs-on: ubuntu-latest
+    # One run at a time: QA rate-limits the API credentials.
+    concurrency:
+      group: qa-acceptance
+      cancel-in-progress: false
+    env:
       FASTSPRING_USERNAME: ${{ secrets.FASTSPRING_USERNAME }}
       FASTSPRING_PASSWORD: ${{ secrets.FASTSPRING_PASSWORD }}
-      ACCEPTANCE_TESTS_DEPLOY_KEY: ${{ secrets.ACCEPTANCE_TESTS_DEPLOY_KEY }}
+    steps:
+      - name: Checkout SDK
+        uses: actions/checkout@v5
+        with:
+          path: fastspring-csharp-sdk
+
+      - name: Checkout sdk-workflows
+        uses: actions/checkout@v5
+        with:
+          repository: fastspring-ddiestra/sdk-workflows
+          ssh-key: ${{ secrets.SDK_WORKFLOWS_DEPLOY_KEY }}
+          path: .sdk-workflows
+
+      - name: Run the acceptance tests
+        uses: ./.sdk-workflows/actions/acceptance
+        with:
+          language: csharp
+          sdk-dir: fastspring-csharp-sdk
+          tests-deploy-key: ${{ secrets.ACCEPTANCE_TESTS_DEPLOY_KEY }}
